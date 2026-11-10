@@ -5,9 +5,9 @@ LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda
 
 inherit dfx_user_dts
 
-SRC_URI = "https://edf.amd.com/sswreleases/rel-v2026.1/edf_files/2026.1/08262212/external/fwapp/vrk165-revb-pl-bram-gpio-fw_2026.1.1_0826_1_08262212.tar.gz"
+SRC_URI = "https://edf.amd.com/sswreleases/rel-v2026.1/edf_files/2026.1/09042047/external/fwapp/vrk165-revb-pl-bram-gpio-fw_2026.1.1_0904_1_09042047.tar.gz"
 
-SRC_URI[sha256sum] = "288e43cc451608f757a4ea587c7632add6fbe1f5d6f1f927d983615972525456"
+SRC_URI[sha256sum] = "01ed1fa801051020f19d882104bd05e75753ad1d12a2d35790a35028a5009956"
 
 COMPATIBLE_MACHINE = "^$"
 COMPATIBLE_MACHINE:amd-cortexa72-common = "${MACHINE}"
