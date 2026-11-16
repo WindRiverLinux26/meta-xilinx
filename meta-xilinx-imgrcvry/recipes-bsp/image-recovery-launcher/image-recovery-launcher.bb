@@ -8,6 +8,8 @@ SRC_URI = " \
     file://image-recovery-launcher.sh \
 "
 
+S = "${UNPACKDIR}"
+
 REQUIRED_DISTRO_FEATURES = "sysvinit"
 
 inherit update-rc.d features_check

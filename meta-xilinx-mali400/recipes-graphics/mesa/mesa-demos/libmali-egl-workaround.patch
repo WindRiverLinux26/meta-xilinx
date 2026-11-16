@@ -4,7 +4,7 @@ Index: mesa-demos-8.5.0/src/egl/opengl/eglinfo.c
 ===================================================================
 --- mesa-demos-8.5.0.orig/src/egl/opengl/eglinfo.c
 +++ mesa-demos-8.5.0/src/egl/opengl/eglinfo.c
-@@ -94,12 +94,14 @@ static const struct platform platforms[] = {
+@@ -94,12 +94,14 @@
        .human_name = "X11",
        .platform_enum = EGL_PLATFORM_X11_KHR,
     },
@@ -19,16 +19,15 @@ Index: mesa-demos-8.5.0/src/egl/opengl/eglinfo.c
  };
  
  struct eglconfig_info {
-@@ -329,7 +331,7 @@ PrintDisplayExtensions(EGLDisplay d, EGLBoolean single_line)
-    return extensions;
+@@ -330,6 +332,7 @@
  }
  
--
+ 
 +#ifdef EGL_EXT_device_base
  static const char *
  PrintDeviceExtensions(EGLDeviceEXT d, EGLBoolean single_line)
  {
-@@ -347,6 +349,7 @@ PrintDeviceExtensions(EGLDeviceEXT d, EGLBoolean single_line)
+@@ -347,6 +350,7 @@
     print_extension_list(extensions, single_line);
     return extensions;
  }
@@ -36,36 +35,34 @@ Index: mesa-demos-8.5.0/src/egl/opengl/eglinfo.c
  
  
  static const char*
-@@ -631,7 +633,7 @@ doOneDisplay(EGLDisplay d, const char *name, struct options opts)
-    return 0;
+@@ -632,6 +636,7 @@
  }
  
--
+ 
 +#ifdef EGL_EXT_device_base
  static int
  doOneDevice(EGLDeviceEXT d, int i, struct options opts)
  {
-@@ -651,8 +653,9 @@ doOneDevice(EGLDeviceEXT d, int i, struct options opts)
+@@ -651,8 +656,10 @@
     return 0;
  #endif
  }
 +#endif
  
--
+ 
 +#ifdef EGL_EXT_device_base
  static int
  doDevices(const char *name, struct options opts)
  {
-@@ -681,7 +684,7 @@ doDevices(const char *name, struct options opts)
+@@ -681,6 +688,7 @@
  
     return ret;
  }
--
 +#endif
  
+ 
  static void
- usage(void)
-@@ -857,10 +860,12 @@ main(int argc, char *argv[])
+@@ -857,10 +865,12 @@
           }
        }
  

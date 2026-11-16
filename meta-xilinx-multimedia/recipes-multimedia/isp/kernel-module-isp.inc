@@ -10,7 +10,7 @@ COMPATIBLE_MACHINE = "^$"
 COMPATIBLE_MACHINE:versal-2ve-2vm = "versal-2ve-2vm"
 
 
-BRANCHARG = "${@['nobranch=1', 'branch=${SRC_BRANCH}'][d.getVar('SRC_BRANCH', True) != '']}"
+BRANCHARG = "${@['nobranch=1', 'branch=${SRC_BRANCH}'][d.getVar('SRC_BRANCH') != '']}"
 SRC_URI = "${REPO};${BRANCHARG}"
 
 # The inherit of module.bbclass will automatically name module packages with

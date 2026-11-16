@@ -24,8 +24,7 @@ COMPATIBLE_HOST:xilinx-standalone = "${HOST_SYS}"
 PACKAGE_ARCH ?= "${MACHINE_ARCH}"
 
 # Don't set S = "${UNPACKDIR}/git" as we need this to work for other protocols
-S_TMP = "${@d.getVarFlag('SDT_URI', 'S') or '${WORKDIR}'}"
-S = "${UNPACKDIR}/${@os.path.relpath(d.getVar('S_TMP'), d.getVar('WORKDIR'))}"
+S = "${@d.getVarFlag('SDT_URI', 'S') or '${UNPACKDIR}'}"
 
 do_configure[noexec] = "1"
 do_compile[noexec] = "1"

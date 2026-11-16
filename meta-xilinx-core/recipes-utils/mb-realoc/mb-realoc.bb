@@ -17,7 +17,6 @@ ELF_JUMP_OFFSET ?= ""
 ELF_INFILE ?= "${DEPLOY_DIR_IMAGE}/u-boot.elf"
 OUTFILE_NAME ?= "u-boot-s"
 S = "${UNPACKDIR}"
-B = "${WORKDIR}/build"
 
 PARALLEL_MAKE = ""
 
@@ -25,8 +24,9 @@ do_configure[noexec] = "1"
 do_compile[depends] = "virtual/bootloader:do_deploy"
 
 do_compile() {
-	export CROSS_COMPILE = "${TARGET_PREFIX}"
-	${S}/mb-realoc -l ${ELF_LOAD_ADDR} -i ${ELF_INFILE} -o ${OUTFILE_NAME}
+	install -d ${B}
+	export CROSS_COMPILE="${TARGET_PREFIX}"
+	${S}/mb-realoc -l ${ELF_LOAD_ADDR} -i ${ELF_INFILE} -o ${B}/${OUTFILE_NAME}
 }
 
 do_install[noexec] = "1"

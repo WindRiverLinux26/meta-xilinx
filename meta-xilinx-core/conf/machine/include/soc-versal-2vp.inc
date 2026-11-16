@@ -2,10 +2,7 @@ DEFAULTTUNE ?= "cortexa72-cortexa53"
 SOC_FAMILY ?= "versal-2vp"
 
 require conf/machine/include/soc-family.inc
-# TODO set for temporary compatibility
-MACHINEOVERRIDES =. "versal:"
-
-require conf/machine/include/soc-tune-include.inc
+require soc-tune-include.inc
 
 # Linux Configuration
 ARCH_DEFAULT_KERNELIMAGETYPE:versal-2vp = "Image"
@@ -13,7 +10,6 @@ ARCH_DEFAULT_KERNELIMAGETYPE:versal-2vp = "Image"
 UBOOT_ELF ?= "u-boot.elf"
 
 # Default, if multiconfig is off, call plm/psm-firmware directly, otherwise call the versal-fw multiconfig version
-# The Linux compatible plm/psm-firmware though requires meta-xilinx-tools
 PLM_DEPENDS ??= ""
 PLM_MCDEPENDS ??= ""
 PLM_DEPLOY_DIR ??= "${DEPLOY_DIR_IMAGE}"

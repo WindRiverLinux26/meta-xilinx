@@ -15,10 +15,9 @@ Signed-off-by: Mark Hatle <mark.hatle@amd.com>
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/src/egl/opengl/eglinfo.c b/src/egl/opengl/eglinfo.c
-index 72fe45a..e8a0225 100644
 --- a/src/egl/opengl/eglinfo.c
 +++ b/src/egl/opengl/eglinfo.c
-@@ -80,19 +80,19 @@ static const struct platform platforms[] = {
+@@ -80,19 +80,19 @@
        .names = { "EGL_MESA_platform_gbm", "EGL_KHR_platform_gbm" },
        .short_name = "gbm",
        .human_name = "GBM",

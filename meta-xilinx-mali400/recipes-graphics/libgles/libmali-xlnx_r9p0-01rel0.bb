@@ -15,9 +15,9 @@ PROVIDES += "virtual/libgles1 virtual/libgles2 virtual/egl virtual/libgbm"
 FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
 
 REPO ?= "git://github.com/Xilinx/mali-userspace-binaries.git;protocol=https"
-BRANCH ?= "xlnx_rel_v2024.2"
-SRCREV ?= "644dc96597172e3cf15aea63b4ee947d421810aa"
-BRANCHARG = "${@['nobranch=1', 'branch=${BRANCH}'][d.getVar('BRANCH', True) != '']}"
+BRANCH ?= "xlnx_rel_v2026.2"
+SRCREV ?= "13dee33ded558d0b623cb99483f109dec0bc0d83"
+BRANCHARG = "${@['nobranch=1', 'branch=${BRANCH}'][d.getVar('BRANCH') != '']}"
 
 SRC_URI = " \
     ${REPO};${BRANCHARG} \
@@ -29,6 +29,7 @@ SRC_URI = " \
     "
 
 PACKAGE_ARCH = "${MACHINE_ARCH}"
+
 
 # If were switching at runtime, we would need all RDEPENDS needed for all backends available
 X11RDEPENDS = "libxdamage libxext libx11 libdrm libxfixes"
