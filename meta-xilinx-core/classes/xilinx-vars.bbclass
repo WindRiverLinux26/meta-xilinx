@@ -15,9 +15,9 @@ python xilinx_variables_config_eventhandler () {
                  "This is usually as a result of specifying it after the 'require' in the machine .conf file. " \
                  "See meta-xilinx-core/conf/machine/README." % (tune_prior, tune_final))
 
-    # Verify 'xilinx' is in LICENSE_FLAGS_ACCEPTED
+    # Verify 'xilinx' is in LICENSE_FLAGS_ACCEPTED; the pmu-rom only exists on ZynqMP
     license_flags = d.getVar('LICENSE_FLAGS_ACCEPTED') or ""
-    if all(license not in license_flags.split() for license in ['xilinx', 'xilinx_pmu-rom-native']) :
+    if 'zynqmp' in (d.getVar('MACHINEOVERRIDES') or '').split(':') and all(license not in license_flags.split() for license in ['xilinx', 'xilinx_pmu-rom-native']) :
         bb.warn("The ZynqMP pmu-rom is not enabled, qemu may not be able to emulate a ZynqMP system without it. " \
                 "To enable this you must add 'xilinx' to the LICENSE_FLAGS_ACCEPTED to indicate you accept the software license.")
 }
